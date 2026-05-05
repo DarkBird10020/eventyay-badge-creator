@@ -1,0 +1,24 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "npm install"
+
+[[redirects]]
+  from = "/api/badges/template"
+  to = "/.netlify/functions/templates"
+  status = 200
+
+[[redirects]]
+  from = "/api/badges/template/*"
+  to = "/.netlify/functions/templates"
+  status = 200
+
+[[redirects]]
+  from = "/api/badges/generate"
+  to = "/.netlify/functions/generate"
+  status = 200
+
+[[redirects]]
+  from = "/api/attendees/*"
+  to = "/.netlify/functions/attendees"
+  status = 200

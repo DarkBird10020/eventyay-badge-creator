@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="eventyay Badge Creator - Design, preview, and batch generate event badges with drag-and-drop editor, QR codes, and PDF export.">
+  <title>eventyay Badge Creator — FOSSASIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 10h16v2H8zm0 5h12v2H8zm0 5h8v2H8z" fill="white" opacity="0.9"/>
+          <rect x="20" y="17" width="6" height="6" rx="1" fill="white" opacity="0.7"/>
+          <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#A29BFE"/></linearGradient></defs>
+        </svg>
+      </div>
+      <span class="nav-title">eventyay <span class="nav-title-accent">Badge Creator</span></span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="templates" id="nav-templates">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Templates
+      </button>
+      <button class="nav-tab" data-tab="preview" id="nav-preview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Preview
+      </button>
+      <button class="nav-tab" data-tab="generate" id="nav-generate">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Generate
+      </button>
+    </div>
+    <div class="nav-event-badge">
+      <span class="event-indicator"></span>
+      FOSSASIA Summit 2026
+    </div>
+  </nav>
+
+  <main id="app">
+
+    <!-- TEMPLATES TAB -->
+    <section id="tab-templates" class="tab-content active">
+      <div class="section-header">
+        <div>
+          <h1 id="templates-heading">Badge Templates</h1>
+          <p class="section-subtitle">Choose a pre-built template to generate badges</p>
+        </div>
+      </div>
+      <div class="templates-grid" id="templates-grid"></div>
+    </section>
+
+    <!-- PREVIEW TAB -->
+    <section id="tab-preview" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h2 id="preview-heading">Badge Preview</h2>
+          <p class="section-subtitle">Live preview of badges with real attendee data</p>
+        </div>
+        <div class="preview-controls">
+          <select id="preview-template-select" class="select-input" onchange="app.updatePreview()"></select>
+          <select id="preview-role-filter" class="select-input" onchange="app.updatePreview()">
+            <option value="all">All Roles</option>
+            <option value="Speaker">Speaker</option>
+            <option value="Organizer">Organizer</option>
+            <option value="Volunteer">Volunteer</option>
+            <option value="Attendee">Attendee</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-grid" id="preview-grid"></div>
+    </section>
+
+    <!-- GENERATE TAB -->
+    <section id="tab-generate" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h2 id="generate-heading">Generate &amp; Download Badges</h2>
+          <p class="section-subtitle">Batch generate print-ready PDF badges for all attendees</p>
+        </div>
+      </div>
+      <div class="generate-layout">
+        <div class="generate-config">
+          <div class="config-card">
+            <h3>Configuration</h3>
+            <div class="config-group">
+              <label>Template</label>
+              <select id="gen-template" class="select-input"></select>
+            </div>
+            <div class="config-group">
+              <label>Page Size</label>
+              <select id="gen-page-size" class="select-input">
+                <option value="A4">A4 (210 × 297 mm)</option>
+                <option value="Letter">Letter (8.5 × 11 in)</option>
+              </select>
+            </div>
+            <div class="config-group">
+              <label>Attendees</label>
+              <div class="attendee-selection" id="attendee-selection"></div>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btn-generate" onclick="app.generateBadges()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Generate Badges PDF
+            </button>
+          </div>
+        </div>
+        <div class="generate-result" id="generate-result" style="display:none">
+          <div class="result-card">
+            <div class="result-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3 id="result-title">Badges Generated!</h3>
+            <p id="result-info"></p>
+            <a id="result-download" class="btn btn-primary btn-lg" href="#" download>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+          </div>
+        </div>
+        <div class="generate-progress" id="generate-progress" style="display:none">
+          <div class="progress-card">
+            <div class="spinner"></div>
+            <h3>Generating Badges...</h3>
+            <p>Please wait while we create your badges</p>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

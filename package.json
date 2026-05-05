@@ -1,0 +1,10 @@
+{
+  "name": "eventyay-badge-creator",
+  "version": "1.0.0",
+  "description": "Eventyay Badge Creator — FOSSASIA OJT 2026",
+  "dependencies": {
+    "pdfkit": "^0.15.0",
+    "qrcode": "^1.5.3",
+    "uuid": "^9.0.0"
+  }
+}
